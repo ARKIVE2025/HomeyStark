@@ -197,6 +197,7 @@
     }
     busy = true;
     orb.classList.add("busy");
+    document.getElementById("floor").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     document.querySelectorAll(".drive-card .call, [data-call-game]").forEach(function(b){ b.disabled = true; });
 
     log("Call received. Routing Drive " + g.drive + " — " + g.name + " — through the network.");

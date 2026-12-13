@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
+<div class="office-bg" aria-hidden="true"></div>
 
 <header class="site">
   <div class="wrap strip">
@@ -19,10 +20,9 @@
     <span class="poc">PROOF OF CONCEPT — DATA NETWORK v1.0</span>
     <div class="spacer"></div>
     <nav aria-label="Sections">
-      <a href="#deck">Bruno</a>
+      <a href="#promo">New Game</a>
       <a href="#floor">Assembly Floor</a>
       <a href="#bay">Drive Bay</a>
-      <a href="#trailer">Transmission</a>
       <a href="#system">The System</a>
     </nav>
   </div>
@@ -30,16 +30,48 @@
 
 <main class="wrap">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-stats" aria-label="Network status">
-      <span>DRIVES ONLINE <b>06</b></span>
-      <span>GAMES ON NETWORK <b>06</b></span>
-      <span>LIVE NOW <b>01 — XTRIX</b></span>
-      <span>OPERATORS <b>BRUNO · CLIFF</b></span>
+  <!-- PROMOTION: THE NEW GAME -->
+  <section class="promo" id="promo" aria-label="New game promotion">
+    <div class="promo-grid">
+      <div class="promo-copy">
+        <div class="promo-tag"><span class="dot live" aria-hidden="true"></span> NEW GAME — NOW LIVE</div>
+        <h1>XTRIX <span>JACK IN</span></h1>
+        <p class="promo-cls">STEALTH / INFILTRATION — LARGE DATA DRIVE 01</p>
+        <p class="promo-desc">Jack in from the ship chair, steal the manifest across four floors of a hostile tower, and reach the ringing pay phone before the Agent reaches you. The first game on the network — live and playable right now, no download.</p>
+        <div class="promo-actions">
+          <a class="btn-play promo-play" href="https://arkive2025.github.io/Xtris/" target="_blank" rel="noopener">&#9654; &nbsp;JACK IN — PLAY NOW</a>
+          <button class="btn-ghost promo-call" type="button" data-call-game="xtrix">CALL IT DOWN — WATCH IT ASSEMBLE &#8595;</button>
+        </div>
+        <div class="lines">&gt; OPERATOR UPLINK ESTABLISHED
+&gt; WAKE UP, RUNNER.
+&gt; THE MANIFEST IS INSIDE.
+&gt; SO IS HE.
+&gt; JACK IN_</div>
+        <div class="hero-stats" aria-label="Network status">
+          <span>DRIVES ONLINE <b>06</b></span>
+          <span>GAMES ON NETWORK <b>06</b></span>
+          <span>LIVE NOW <b>01 — XTRIX</b></span>
+          <span>OPERATORS <b>BRUNO · CLIFF</b></span>
+        </div>
+      </div>
+      <div>
+        <div class="screen promo-screen">
+          <div class="bar"><span>FEED // XTRIX_AD.MP4</span><span>0:20 — VERTICAL</span></div>
+          <video controls preload="metadata" playsinline src="assets/xtrix-ad.mp4">
+            Your browser cannot play this video. The XTRIX trailer file is assets/xtrix-ad.mp4.
+          </video>
+        </div>
+        <p class="promo-note">The <strong>XTRIX trailer</strong> — cut from the game&rsquo;s own art. One long corridor, one closing camera, one ringing phone. Then the promo.</p>
+      </div>
     </div>
   </section>
 
+  <!-- ASSEMBLY FLOOR: BRUNO DECK + STAGE -->
+  <section class="stage-section" id="floor">
+    <div class="section-head">
+      <h2>The Assembly <em>Floor</em></h2>
+      <p>Call a drive. It travels down through the network, loads up through the floor, and assembles on screen — a hologram built from data fragments.</p>
+    </div>
   <!-- BRUNO DECK -->
   <section class="deck" id="deck" aria-label="Bruno command deck">
     <div class="deck-head">
@@ -71,12 +103,6 @@
     </div>
   </section>
 
-  <!-- STAGE -->
-  <section class="stage-section" id="floor">
-    <div class="section-head">
-      <h2>The Assembly <em>Floor</em></h2>
-      <p>Call a drive. It travels down through the network, loads up through the floor, and assembles on screen — a hologram built from data fragments.</p>
-    </div>
     <div class="stage-grid">
       <div class="stage is-idle" id="stage" aria-label="Assembly stage">
         <div class="backwall"></div>
@@ -135,31 +161,6 @@
       <p>Six games on the network. Each one a complete world stored in a drive, waiting on your word.</p>
     </div>
     <div class="bay-grid" id="bayGrid"></div>
-  </section>
-
-  <!-- TRAILER -->
-  <section class="trailer" id="trailer">
-    <div class="section-head">
-      <h2>Transmission</h2>
-      <p>The XTRIX trailer — cut from the game&rsquo;s own art.</p>
-    </div>
-    <div class="trailer-grid">
-      <div class="trailer-copy">
-        <p>Before a game loads, the <strong>Operator</strong> checks in. This is the call every Runner hears before the tower goes quiet and the Agent steps in.</p>
-        <div class="lines">&gt; OPERATOR UPLINK ESTABLISHED
-&gt; WAKE UP, RUNNER.
-&gt; THE MANIFEST IS INSIDE.
-&gt; SO IS HE.
-&gt; JACK IN_</div>
-        <p style="margin-top:14px">Twenty seconds. One long corridor, one closing camera, one ringing phone. Then the promo.</p>
-      </div>
-      <div class="screen">
-        <div class="bar"><span>FEED // XTRIX_AD.MP4</span><span>0:20 — VERTICAL</span></div>
-        <video controls preload="metadata" playsinline src="assets/xtrix-ad.mp4">
-          Your browser cannot play this video. The XTRIX trailer file is assets/xtrix-ad.mp4.
-        </video>
-      </div>
-    </div>
   </section>
 
   <!-- SYSTEM -->

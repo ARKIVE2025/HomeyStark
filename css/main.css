@@ -33,8 +33,22 @@
     overflow-x:hidden;
   }
   /* theatrical workshop atmosphere: warm practicals + arc-cyan spill */
+  /* the large office space, faded in behind everything */
+  .office-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url(assets/office-backdrop.webp) center 42% / cover no-repeat;
+    opacity:0;animation:officeIn 2.6s ease .15s forwards;
+  }
+  @keyframes officeIn{from{opacity:0}to{opacity:1}}
+  .office-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 500px at 50% -120px, rgba(14,165,201,.12), transparent 60%),
+      radial-gradient(ellipse 90% 70% at 50% 42%, rgba(6,5,4,.28), rgba(6,5,4,.72) 88%),
+      linear-gradient(180deg, rgba(6,5,4,.52), rgba(6,5,4,.74) 52%, rgba(6,5,4,.92));
+  }
   body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
     background:
       radial-gradient(900px 500px at 50% -120px, rgba(14,165,201,.14), transparent 60%),
       radial-gradient(560px 380px at 8% 12%, rgba(255,150,50,.10), transparent 62%),
@@ -76,20 +90,58 @@
   }
   .strip nav a:hover{color:var(--ink);background:var(--panel)}
 
-  /* ---------- hero ---------- */
-  .hero{padding:36px 0 8px;text-align:center;position:relative}
+  /* ---------- promotion: the new game, first ---------- */
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .promo{padding:34px 0 4px;position:relative}
+  .promo-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+  .promo-copy{
+    border:1px solid var(--line);border-radius:18px;padding:30px 30px 26px;
+    background:linear-gradient(180deg, rgba(26,19,11,.82), rgba(10,8,6,.88));
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(224,170,62,.18);
+    backdrop-filter:blur(8px);
+    display:flex;flex-direction:column;
+  }
+  .promo-tag{
+    display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--green);
+    border:1px solid rgba(61,220,151,.45);border-radius:999px;padding:7px 14px;
+    background:rgba(7,20,14,.6);
+  }
+  .promo-copy h1{
+    margin:18px 0 0;font-size:clamp(52px,8.5vw,92px);line-height:.95;font-weight:700;
+    letter-spacing:.06em;color:#eafcff;text-shadow:0 0 34px rgba(110,231,255,.35);
+  }
+  .promo-copy h1 span{
+    display:block;font-size:.42em;letter-spacing:.42em;color:var(--gold);
+    text-shadow:0 0 22px rgba(224,170,62,.4);margin-top:8px;
+  }
+  .promo-cls{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--arc);margin:16px 0 0}
+  .promo-desc{color:var(--ink);font-weight:500;font-size:18.5px;line-height:1.55;margin:14px 0 0;max-width:34em}
+  .promo-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .promo-play{font-size:17px;padding:15px 30px}
+  .promo-call{color:var(--gold);border-color:var(--gold-deep);background:rgba(224,170,62,.08)}
+  .promo-call:hover{background:rgba(224,170,62,.18);color:var(--gold)}
+  .promo-call:disabled{opacity:.45;cursor:wait}
+  .lines{
+    font-family:var(--mono);font-size:13px;color:#9fd8ef;background:rgba(7,5,3,.8);
+    border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;
+    line-height:1.9;white-space:pre-wrap;margin-top:24px;
+  }
   .hero-stats{
-    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:24px;
     font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);
   }
   .hero-stats span{border:1px solid var(--line-soft);background:rgba(18,14,10,.75);padding:8px 12px;border-radius:8px}
   .hero-stats b{color:var(--arc);font-weight:400}
+  .promo-screen{display:flex;flex-direction:column}
+  .promo-screen video{flex:1;max-height:640px}
+  .promo-note{margin:14px 2px 0;color:var(--muted);font-weight:500;font-size:15px}
+  .promo-note strong{color:var(--ink)}
 
   /* ---------- Bruno deck ---------- */
   .deck{
-    margin-top:38px;border:1px solid var(--line);border-radius:18px;
+    margin-top:0;border:1px solid var(--line);border-radius:18px;
     background:linear-gradient(180deg, rgba(38,28,16,.92), rgba(18,14,10,.96));
     box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(224,170,62,.18);
     overflow:hidden;backdrop-filter:blur(6px);
@@ -138,12 +190,13 @@
   .log .ok{color:var(--green)}
 
   /* ---------- stage ---------- */
-  .stage-section{margin-top:44px}
+  .stage-section{margin-top:64px}
   .section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
   .section-head h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:.18em;font-weight:700;text-transform:uppercase}
   .section-head h2 em{font-style:normal;color:var(--gold)}
+  .section-head{text-shadow:0 2px 14px rgba(0,0,0,.85)}
   .section-head p{margin:0;color:var(--muted);font-weight:500}
-  .stage-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
+  .stage-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch;margin-top:18px}
   .stage{
     position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
     background:
@@ -165,10 +218,11 @@
   .spots i:nth-child(2){right:6%;transform:rotate(-9deg)}
   .stage.is-calling .spots, .stage.is-descending .spots, .stage.is-assembling .spots{opacity:.9}
   .stage .backwall{
-    position:absolute;inset:0 0 44% 0;opacity:.5;
+    position:absolute;inset:0 0 44% 0;opacity:.55;
     background:
+      linear-gradient(180deg, rgba(11,8,6,.35), rgba(11,8,6,.78)),
       repeating-linear-gradient(90deg, transparent 0 118px, rgba(224,170,62,.05) 118px 119px),
-      repeating-linear-gradient(0deg, transparent 0 58px, rgba(110,231,255,.035) 58px 59px);
+      url(assets/office-backdrop.webp) center 58% / cover no-repeat;
   }
   /* warm practical bulbs along the back wall */
   .practicals{position:absolute;top:64px;left:0;right:0;z-index:1;display:flex;justify-content:space-around;pointer-events:none}
@@ -396,18 +450,10 @@
   .drive-card .call:hover{background:rgba(224,170,62,.22)}
   .drive-card .call:disabled{opacity:.45;cursor:wait}
 
-  /* ---------- trailer ---------- */
-  .trailer{margin-top:56px}
-  .trailer-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:center}
-  .trailer-copy p{color:var(--muted);font-weight:500;margin:0 0 14px}
-  .trailer-copy p strong{color:var(--ink)}
-  .trailer-copy .lines{
-    font-family:var(--mono);font-size:13px;color:#9fd8ef;background:#070503;border:1px solid var(--line-soft);
-    border-radius:12px;padding:14px 16px;line-height:1.9;white-space:pre-wrap;
-  }
+  /* ---------- promo screen ---------- */
   .screen{
     border:1px solid var(--line);border-radius:18px;padding:12px;
-    background:linear-gradient(180deg,#1a130b,#0a0705);
+    background:linear-gradient(180deg,rgba(26,19,11,.92),rgba(10,7,5,.94));backdrop-filter:blur(8px);
     box-shadow:0 24px 60px rgba(0,0,0,.55);
   }
   .screen .bar{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em;padding:2px 4px 10px}
@@ -434,13 +480,15 @@
     .cmd-zone{border-right:0;border-bottom:1px solid var(--line-soft)}
     .stage-grid{grid-template-columns:1fr}
     .bay-grid{grid-template-columns:1fr 1fr}
-    .trailer-grid{grid-template-columns:1fr}
+    .promo-grid{grid-template-columns:1fr}
+    .promo-screen video{max-height:520px}
     .sys-grid{grid-template-columns:1fr}
     .stage{min-height:480px}
   }
   @media (max-width:560px){
     .bay-grid{grid-template-columns:1fr}
-    .hero{padding-top:28px}
+    .promo{padding-top:24px}
+    .promo-copy{padding:24px 20px 22px}
     .specs{grid-template-columns:1fr 1fr}
   }
   @media (prefers-reduced-motion: reduce){
