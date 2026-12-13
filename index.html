@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Homey Stark — The Data Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap strip">
+    <div class="wordmark">HOMEY <span>STARK</span></div>
+    <span class="poc">PROOF OF CONCEPT — DATA NETWORK v1.0</span>
+    <div class="spacer"></div>
+    <nav aria-label="Sections">
+      <a href="#deck">Bruno</a>
+      <a href="#floor">Assembly Floor</a>
+      <a href="#bay">Drive Bay</a>
+      <a href="#trailer">Transmission</a>
+      <a href="#system">The System</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-stats" aria-label="Network status">
+      <span>DRIVES ONLINE <b>06</b></span>
+      <span>GAMES ON NETWORK <b>06</b></span>
+      <span>LIVE NOW <b>01 — XTRIX</b></span>
+      <span>OPERATORS <b>BRUNO · CLIFF</b></span>
+    </div>
+  </section>
+
+  <!-- BRUNO DECK -->
+  <section class="deck" id="deck" aria-label="Bruno command deck">
+    <div class="deck-head">
+      <div class="orb" id="orb" aria-hidden="true"></div>
+      <h2>BRUNO</h2>
+      <span class="sub">VOICE / COMMAND INTERFACE — ALWAYS LISTENING (SIMULATED)</span>
+      <div class="spacer"></div>
+      <button class="toggle" id="voiceToggle" type="button" aria-pressed="false">VOICE: OFF</button>
+    </div>
+    <div class="deck-body">
+      <div class="cmd-zone">
+        <span class="cmd-label">TAP A GAME — BRUNO WILL CALL IT DOWN</span>
+        <div class="chips" aria-label="Quick call games through Bruno">
+          <button class="chip" type="button" data-call-game="xtrix"><b>▶</b> Call XTRIX</button>
+          <button class="chip" type="button" data-call-game="night-vault"><b>▶</b> Call Night Vault</button>
+          <button class="chip" type="button" data-call-game="dead-channel"><b>▶</b> Call Dead Channel</button>
+          <button class="chip" type="button" data-call-game="glass-city"><b>▶</b> Call Glass City</button>
+          <button class="chip" type="button" data-call-game="overclock"><b>▶</b> Call Overclock</button>
+          <button class="chip" type="button" data-call-game="last-signal"><b>▶</b> Call Last Signal</button>
+          <button class="chip" type="button" data-action="status"><b>◈</b> Status report</button>
+          <button class="chip" type="button" data-action="return"><b>↺</b> Return drive</button>
+        </div>
+        <p class="cmd-hint">No typing needed — tap a game and Bruno runs the descent, the floor load and the on-screen hologram assembly.</p>
+      </div>
+      <div class="log-zone">
+        <div class="log-title">BRUNO // UPLINK TRANSCRIPT</div>
+        <ul class="log" id="log" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE -->
+  <section class="stage-section" id="floor">
+    <div class="section-head">
+      <h2>The Assembly <em>Floor</em></h2>
+      <p>Call a drive. It travels down through the network, loads up through the floor, and assembles on screen — a hologram built from data fragments.</p>
+    </div>
+    <div class="stage-grid">
+      <div class="stage is-idle" id="stage" aria-label="Assembly stage">
+        <div class="backwall"></div>
+        <div class="spots" aria-hidden="true"><i></i><i></i></div>
+        <div class="practicals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="stage-status">FLOOR STATUS // <b id="stageStatus">IDLE — AWAITING CALL</b></div>
+        <div class="gantry" aria-hidden="true">
+          <div class="beam"></div>
+          <div class="lights"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="cables" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="drive-unit" aria-hidden="true">
+          <div class="drive-body">
+            <div class="dmark" id="driveMark">LARGE DATA DRIVE 01</div>
+            <div class="dname" id="driveName">XTRIX</div>
+            <div class="dbars"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="stage-idle" aria-hidden="true">
+          <div class="ring-sm"></div>
+          <p>FLOOR CLEAR — AWAITING DATA</p>
+        </div>
+        <div class="floor" aria-hidden="true"><div class="slab"></div></div>
+        <div class="beam-col" aria-hidden="true"></div>
+        <div class="hatch-glow" aria-hidden="true"></div>
+        <div class="hatch" aria-hidden="true"><div class="door l"></div><div class="door r"></div></div>
+        <div class="platform" aria-hidden="true">
+          <div class="holo">
+            <div class="shards"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="hmark" id="holoMark">DRIVE 01 — NETWORK NODE A</div>
+            <h3 id="holoName">XTRIX</h3>
+            <div class="hclass" id="holoClass">STEALTH / INFILTRATION</div>
+            <p class="hdesc" id="holoDesc"></p>
+          </div>
+          <div class="plat-base"></div>
+        </div>
+      </div>
+
+      <aside class="deployed" id="deployedPanel" aria-label="Assembled game details">
+        <div class="kicker">ASSEMBLED GAME // LIVE DATA</div>
+        <div id="deployedBody">
+          <p class="empty-note">NOTHING ON THE FLOOR.<br><br>Tap a game in Bruno&rsquo;s deck above, or hit CALL DRIVE on any Large Data Drive below. The network does the rest — descent, floor load, on-screen assembly, all projected as a hologram.</p>
+        </div>
+        <div class="actions" id="deployedActions" hidden>
+          <span id="playSlot"></span>
+          <button class="btn-ghost" id="returnBtn" type="button">RETURN DRIVE TO NETWORK</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DRIVE BAY -->
+  <section class="bay" id="bay">
+    <div class="section-head">
+      <h2>Large Data <em>Drives</em></h2>
+      <p>Six games on the network. Each one a complete world stored in a drive, waiting on your word.</p>
+    </div>
+    <div class="bay-grid" id="bayGrid"></div>
+  </section>
+
+  <!-- TRAILER -->
+  <section class="trailer" id="trailer">
+    <div class="section-head">
+      <h2>Transmission</h2>
+      <p>The XTRIX trailer — cut from the game&rsquo;s own art.</p>
+    </div>
+    <div class="trailer-grid">
+      <div class="trailer-copy">
+        <p>Before a game loads, the <strong>Operator</strong> checks in. This is the call every Runner hears before the tower goes quiet and the Agent steps in.</p>
+        <div class="lines">&gt; OPERATOR UPLINK ESTABLISHED
+&gt; WAKE UP, RUNNER.
+&gt; THE MANIFEST IS INSIDE.
+&gt; SO IS HE.
+&gt; JACK IN_</div>
+        <p style="margin-top:14px">Twenty seconds. One long corridor, one closing camera, one ringing phone. Then the promo.</p>
+      </div>
+      <div class="screen">
+        <div class="bar"><span>FEED // XTRIX_AD.MP4</span><span>0:20 — VERTICAL</span></div>
+        <video controls preload="metadata" playsinline src="assets/xtrix-ad.mp4">
+          Your browser cannot play this video. The XTRIX trailer file is assets/xtrix-ad.mp4.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="system" id="system">
+    <div class="section-head">
+      <h2>The System</h2>
+      <p>One creator. Two operators. A data network that builds games on screen.</p>
+    </div>
+    <div class="sys-grid">
+      <article class="sys-card">
+        <div class="role">THE CREATOR</div>
+        <h3>HOMEY STARK</h3>
+        <p>Concept, design, direction. Stark conceives each game as a complete world first — story, rules, dread and all — then the network builds it as data, ready to assemble the moment it&rsquo;s called.</p>
+        <div class="voice">&ldquo;Don&rsquo;t show me a menu. Build it in front of me.&rdquo;</div>
+      </article>
+      <article class="sys-card">
+        <div class="role">OPERATOR — INTERFACE</div>
+        <h3>BRUNO</h3>
+        <p>The voice of the network. Bruno takes your call, routes the drive through the system, runs the floor machinery and narrates the assembly. If you&rsquo;re talking to the house, you&rsquo;re talking to Bruno.</p>
+        <div class="voice">&ldquo;Drive on its way down. Watch the floor — it loads from below.&rdquo;</div>
+      </article>
+      <article class="sys-card">
+        <div class="role">OPERATOR — THE FORGE</div>
+        <h3>CLIFF</h3>
+        <p>The systems hand. Cliff builds and maintains what&rsquo;s inside each drive — mechanics, levels, backends, balance — and keeps every game honest, tested and live.</p>
+        <div class="voice">&ldquo;Tell Bruno what you want. I&rsquo;ll make sure it works.&rdquo;</div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap frow">
+    <span class="fname">HOMEY STARK</span>
+    <p>PROOF OF CONCEPT — XTRIX: JACK IN IS LIVE AND PLAYABLE TODAY. THE REMAINING DRIVES ARE PRESENTED AS COMPLETED GAMES TO DEMONSTRATE HOW FUTURE TITLES WILL LOAD THROUGH THIS SAME NETWORK; THEIR ON-SCREEN ASSEMBLY IS SIMULATED AS A HOLOGRAM. ALL MACHINERY AND HOLOGRAM EFFECTS ON THIS PAGE ARE SIMULATED. NO AFFILIATION WITH MARVEL.</p>
+  </div>
+</footer>
+
+<script defer src="js/data.js"></script>
+</body>
+</html>
