@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="XTRIX logo">
+  <title>XTRIX</title>
+  <defs>
+    <linearGradient id="x" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6ffe0"/><stop offset=".45" stop-color="#46ff7a"/><stop offset="1" stop-color="#0e9f4a"/>
+    </linearGradient>
+    <filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- Original mark: a neural-jack port cut by an X signal -->
+  <polygon points="120,12 204,60 204,180 120,228 36,180 36,60" fill="rgba(3,14,7,.88)" stroke="#2f5a38" stroke-width="5"/>
+  <polygon points="120,30 188,69 188,171 120,210 52,171 52,69" fill="none" stroke="#46ff7a" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="120" cy="120" r="58" fill="none" stroke="#1e5c32" stroke-width="10"/>
+  <circle cx="120" cy="120" r="58" fill="none" stroke="#46ff7a" stroke-width="3" stroke-dasharray="18 14"/>
+  <g filter="url(#g)" stroke="url(#x)" stroke-width="24" stroke-linecap="square">
+    <path d="M72 68 L168 172"/><path d="M168 68 L72 172"/>
+  </g>
+  <circle cx="120" cy="120" r="15" fill="#031007" stroke="#d6ffe0" stroke-width="5"/>
+  <circle cx="120" cy="120" r="5" fill="#46ff7a"/>
+  <g fill="#46ff7a"><circle cx="120" cy="30" r="6"/><circle cx="188" cy="171" r="6"/><circle cx="52" cy="171" r="6"/></g>
+  <path d="M120 30 V58 M188 171 L164 157 M52 171 L76 157" stroke="#46ff7a" stroke-width="4"/>
+</svg>

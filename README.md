@@ -1,11 +1,11 @@
-# Homey Stark — The Data Vault
+# XTRIX — Jack In
 
-Proof-of-concept site. Games housed in Large Data Drives on a data network;
-call one through Bruno and it assembles on screen as a hologram.
+The simple XTRIX marketing page: the video, what the game is, and the poster. That is it.
 
-- `index.html` — shell
-- `css/main.css` — workshop/hologram styling
-- `js/data.js` — drive/game data + Bruno deployment logic
-- `assets/xtrix-ad.mp4` — XTRIX transmission ad
+- `assets/xtrix-ad.mp4` — the existing XTRIX trailer, kept from the former site
+- `index.html` — title, video, short game description, and the existing XTRIX splash poster
+- `manifest.webmanifest`, `sw.js`, `icon.svg`, `assets/xtrix-logo.svg` — install and offline shell
 
-Live game: https://arkive2025.github.io/Xtris/
+No game link, signup, form, price, or release timing.
+
+2026-12-14 note: D.L. directed this location to hold only the video, what the game is, and a poster of the game. The proprietary LICENSE and trailer are preserved; prior work remains in Git history. D.L. still needs to verify the page and video on his phone.
