@@ -73,7 +73,7 @@
     if(cls) li.className = cls;
     var w = document.createElement("span");
     w.className = "who";
-    w.textContent = (who || "BRUNO") + " " + stamp() + " // ";
+    w.textContent = (who || "LUNA") + " " + stamp() + " // ";
     li.appendChild(w);
     li.appendChild(document.createTextNode(text));
     logEl.appendChild(li);
@@ -146,7 +146,7 @@
         '<div class="meta">'+tags+"</div>" +
         '<div class="foot"><span class="dot '+(g.live?"live":"sim")+'" aria-hidden="true"></span>' +
         '<span style="font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)">'+(g.live?"LIVE — PLAYABLE":"ON NETWORK — READY")+'</span></div>' +
-        '<button class="call" type="button" data-call="'+g.id+'">CALL DRIVE '+g.drive+' — ASK BRUNO</button>';
+        '<button class="call" type="button" data-call="'+g.id+'">CALL DRIVE '+g.drive+' — ASK LUNA</button>';
       bayGrid.appendChild(card);
     });
     bayGrid.addEventListener("click", function(e){
@@ -182,7 +182,7 @@
   }
 
   function clearDeployed(){
-    deployedBody.innerHTML = '<p class="empty-note">NOTHING ON THE FLOOR.<br><br>Tap a game in Bruno&rsquo;s deck above, or hit CALL DRIVE on any Large Data Drive below. The network does the rest — descent, floor load, on-screen assembly, all projected as a hologram.</p>';
+    deployedBody.innerHTML = '<p class="empty-note">NOTHING ON THE FLOOR.<br><br>Tap a game in Luna&rsquo;s deck above, or hit CALL DRIVE on any Large Data Drive below. The network does the rest — descent, floor load, on-screen assembly, all projected as a hologram.</p>';
     deployedActions.hidden = true;
     playSlot.innerHTML = "";
     document.querySelectorAll(".drive-card").forEach(function(c){ c.classList.remove("active"); });
@@ -276,12 +276,12 @@
     voiceOn = !voiceOn;
     voiceToggle.setAttribute("aria-pressed", String(voiceOn));
     voiceToggle.textContent = voiceOn ? "VOICE: ON" : "VOICE: OFF";
-    if(voiceOn){ log("Voice channel open. You\u2019ll hear me from here on."); speak("Bruno online."); }
+    if(voiceOn){ log("Voice channel open. You\u2019ll hear me from here on."); speak("Luna online."); }
     else if("speechSynthesis" in window){ window.speechSynthesis.cancel(); }
   });
 
   renderBay();
-  log("Bruno online. Network systems green — six Large Data Drives online, floor machinery warm.");
+  log("Luna online. Network systems green — six Large Data Drives online, floor machinery warm.");
   log("One game is live today: XTRIX. Call it down and I\u2019ll run the full load — descent, floor rise, on-screen assembly.");
   sysLog("AWAITING FIRST CALL // TAP A GAME ABOVE TO CALL IT DOWN");
 })();
