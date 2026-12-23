@@ -3,8 +3,8 @@
 Commercial showcase for XTRIX: **WHAT IS THE XTRIX?**
 **Run. Learn. Earn Write Access.**
 
-Start as a Runner. Learn real computer and solar-power skills,
-finish all five boards, and become a Freed developer. Pleasant
+Five boards. Real skills. One way out. Learn real computer and
+solar-power skills, and earn Write Access. Pleasant
 Grove wants self-sufficient energy; Xtrix rations it.
 
 - Live site: https://arkive2025.github.io/HomeyStark/
