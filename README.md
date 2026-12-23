@@ -1,11 +1,15 @@
 # XTRIX — Jack In
 
-The simple XTRIX marketing page: the video, what the game is, and the poster. That is it.
+Commercial showcase for XTRIX: **WHAT IS THE XTRIX?**
+**Run. Learn. Earn Write Access.**
 
-- `assets/xtrix-ad.mp4` — the existing XTRIX trailer, kept from the former site
-- `index.html` — title, video, short game description, and the existing XTRIX splash poster
-- `manifest.webmanifest`, `sw.js`, `icon.svg`, `assets/xtrix-logo.svg` — install and offline shell
+Start as a Runner. Learn real computer and solar-power skills,
+finish all five boards, and become a Freed developer. Pleasant
+Grove wants self-sufficient energy; Xtrix rations it.
 
-No game link, signup, form, price, or release timing.
-
-2026-12-14 note: D.L. directed this location to hold only the video, what the game is, and a poster of the game. The proprietary LICENSE and trailer are preserved; prior work remains in Git history. D.L. still needs to verify the page and video on his phone.
+- Live site: https://arkive2025.github.io/HomeyStark/
+- Play free: https://arkive2025.github.io/Xtris/
+- `index.html` — Apple-style showcase, gameplay video, boards,
+  capabilities, PG power, controls, share QR codes
+- `assets/qr-site.svg`, `assets/qr-play.svg` — shareable QR codes
+- `manifest.webmanifest`, `sw.js`, `icon.svg` — install/offline shell

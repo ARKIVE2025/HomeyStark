@@ -1,5 +1,5 @@
 // XTRIX marketing offline shell
-const CACHE = 'xtrix-simple-20261214-v2';
+const CACHE = 'xtrix-showcase-20261223-v3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'assets/xtrix-logo.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
